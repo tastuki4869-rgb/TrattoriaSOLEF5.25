@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="東京代々木上原のイタリアンレストラン「Trattoria SOLE（トラットリア　ソーレ）」。創業15年、太陽のように明るく温かい、親しみやすい雰囲気の大衆食堂です。記念日利用やワイン好きのお客様に特別な時間を提供します。">
+  <title>Trattoria SOLE | 代々木上原の温もりあふれるイタリアンレストラン</title>
+  <!-- 共通スタイルシートの読み込み -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       ヘッダー（全ページ共通）
+       ロゴ中央、下部ナビゲーション、予約ボタン固定
+       ========================================== -->
+  <header>
+    <div class="header-container">
+      <!-- 店舗ロゴ -->
+      <div class="logo">
+        Trattoria SOLE
+        <span>トラットリア　ソーレ</span>
+      </div>
+      
+      <!-- スマートフォン用ハンバーガーメニューボタン -->
+      <button class="mobile-menu-toggle" aria-label="メニューを開く">☰</button>
+      
+      <!-- 右上の固定予約ボタン -->
+      <a href="reserve.html" class="btn-reserve-fixed">ご予約</a>
+      
+      <!-- ナビゲーションリンク（現在地TOPにactiveクラスを付与） -->
+      <ul class="nav-menu">
+        <li class="active"><a href="index.html">TOP</a></li>
+        <li><a href="menu.html">MENU</a></li>
+        <li><a href="wine.html">WINE</a></li>
+        <li><a href="reserve.html">RESERVE</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         ヒーローセクション（全画面料理写真＋キャッチコピー）
+         ========================================== -->
+    <section class="hero" id="home">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-tagline">太陽のように明るく温かい、<br>親しみやすい雰囲気の大衆食堂</p>
+        <h1 class="hero-logo">Trattoria SOLE</h1>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         シェフのこだわりセクション（松本シェフと修行エピソード）
+         ========================================== -->
+    <section class="chef-section section-padding">
+      <div class="container">
+        <div class="chef-grid">
+          <!-- シェフのイメージ画像 -->
+          <div class="chef-image">
+            <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80" alt="オーナーシェフ 松本">
+          </div>
+          <!-- シェフのストーリーテキスト -->
+          <div class="chef-story">
+            <div class="section-title" style="text-align: left; margin-bottom: 30px;">
+              <h2>Chef's Passion</h2>
+              <span style="text-align: left; margin-left: 0;">シェフのこだわり</span>
+            </div>
+            <h3>松本 竜太 <span>Ryuta Matsumoto</span></h3>
+            <p>
+              「Trattoria SOLE（トラットリア　ソーレ）」のホームページをご覧いただき、ありがとうございます。オーナーシェフの松本です。
+            </p>
+            <p>
+              私は20代の頃、本場イタリアのトスカーナ州とラツィオ州にある家族経営の食堂（トラットリア）で約5年間修業を積みました。そこで目にしたのは、地元の人々が毎日楽しそうに集まり、美味しい料理とワインを囲んで大笑いしている、まさに「太陽（SOLE）」のように温かい空間でした。
+            </p>
+            <p>
+              代々木上原に店を構えて15年。私たちが目指すのは、高級店のような気取ったサービスではなく、本場の「美味しい日常」と「とっておきの非日常」が交差する、温もりあふれる大衆食堂です。記念日のお祝いも、普段のちょっとしたご褒美も、心温まるイタリア料理とソムリエ厳選のワインでおもてなしいたします。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         季節のおすすめ（全幅に近い大きな写真で3品紹介）
+         ========================================== -->
+    <section class="recommend-section section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Seasonal Specialties</h2>
+          <span>季節のおすすめメニュー</span>
+        </div>
+
+        <!-- おすすめ料理 1品目 -->
+        <div class="recommend-item">
+          <div class="recommend-image">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="焼きたて窯焼きマルゲリータ">
+          </div>
+          <div class="recommend-info">
+            <span class="recommend-tag">Antipasto / Pizza</span>
+            <h3 class="recommend-title">薪窯で焼き上げる自家製マルゲリータ</h3>
+            <p class="recommend-desc">
+              イタリア産の小麦粉を使用したもちもちの生地に、甘みの強いサンマルツァーノ産トマトソース、新鮮な水牛モッツァレラ、そして摘みたてのバジルをトッピング。高温の薪窯で一気に焼き上げ、外はサクッと中はもっちり仕上げたSOLEの看板メニューです。
+            </p>
+            <a href="menu.html" class="btn-gold">MENUを見る</a>
+          </div>
+        </div>
+
+        <!-- おすすめ料理 2品目 -->
+        <div class="recommend-item">
+          <div class="recommend-image">
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" alt="手打ちタリアテッレのボロネーゼ">
+          </div>
+          <div class="recommend-info">
+            <span class="recommend-tag">Primo Piatto (Pasta)</span>
+            <h3 class="recommend-title">自家製タリアテッレ じっくり煮込んだボロネーゼ</h3>
+            <p class="recommend-desc">
+              毎日シェフが手打ちする卵たっぷりの平打ちパスタ「タリアテッレ」。和牛のすね肉と香味野菜、赤ワインを4時間以上じっくり煮込んだコク深いミートソースと抜群に絡みます。仕上げに削りたてのパルミジャーノ・レッジャーノを贅沢に振りかけて。
+            </p>
+            <a href="menu.html" class="btn-gold">MENUを見る</a>
+          </div>
+        </div>
+
+        <!-- おすすめ料理 3品目 -->
+        <div class="recommend-item">
+          <div class="recommend-image">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="宮崎県産和牛のタリアータ">
+          </div>
+          <div class="recommend-info">
+            <span class="recommend-tag">Secondo Piatto (Main)</span>
+            <h3 class="recommend-title">厳選黒毛和牛のタリアータ 〜極上バルサミコソース〜</h3>
+            <p class="recommend-desc">
+              絶妙な火入れでミディアムレアに焼き上げた極上の黒毛和牛。薄切り（タリアータ）にして新鮮なルッコラと20年熟成のバルサミコ酢、香ばしいパルミジャーノのスライスと共に味わう、五感で楽しむメインディッシュです。赤ワインとのペアリングに最適です。
+            </p>
+            <a href="menu.html" class="btn-gold">MENUを見る</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         コース紹介プレビューセクション
+         ========================================== -->
+    <section class="courses-section section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Course Menu</h2>
+          <span>コースのご案内</span>
+        </div>
+        
+        <div class="course-preview-grid">
+          <!-- ランチコース -->
+          <div class="course-card">
+            <div class="course-card-title">Lunch Course</div>
+            <span class="course-card-jp">ランチコース</span>
+            <div class="course-card-price">¥3,800 <span style="font-size:1rem;">(税込)</span></div>
+            <p class="course-card-desc">
+              平日の優雅なランチタイムや、週末のお集まりに。旬の前菜、選べる自家製パスタ、手作りドルチェとカフェがついた大満足のカジュアルコースです。
+            </p>
+          </div>
+
+          <!-- ディナーコース -->
+          <div class="course-card">
+            <div class="course-card-title">Dinner Course</div>
+            <span class="course-card-jp">ディナーコース</span>
+            <div class="course-card-price">¥8,500 <span style="font-size:1rem;">(税込)</span></div>
+            <p class="course-card-desc">
+              トラットリア・ソーレの魅力を余すことなく堪能できるフルコース。こだわりの前菜2品から始まり、名物パスタ、お肉とお魚の選べるメイン、ドルチェまで心ゆくまでお楽しみください。
+            </p>
+          </div>
+
+          <!-- 記念日コース -->
+          <div class="course-card" style="border-color: var(--color-gold); background-color: rgba(201, 169, 110, 0.05);">
+            <div class="course-card-title" style="color: var(--color-gold);">Anniversary Course</div>
+            <span class="course-card-jp">記念日コース</span>
+            <div class="course-card-price">¥12,000 <span style="font-size:1rem;">(税込)</span></div>
+            <p class="course-card-desc">
+              大切なパートナーとの特別な日に。乾杯スパークリングワインに始まり、厳選食材を使った豪華メニュー。デザートにはメッセージを添えた特製デザートプレートをお届けします。
+            </p>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+          <a href="menu.html" class="btn-gold" style="color: var(--color-beige); border-color: var(--color-gold);">コースの詳細を見る</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         お客様の声セクション（3件）
+         ========================================= -->
+    <section class="testimonials-section section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Customer Voices</h2>
+          <span>お客様の声</span>
+        </div>
+
+        <div class="testimonials-grid">
+          <!-- レビュー1 -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              「結婚3周年の記念日にディナーコースを利用しました。お店に入った瞬間、スタッフの方がとても明るい笑顔で出迎えてくれて緊張がほぐれました。お料理はどれも絶品で、特に手打ちパスタは忘れられません。ソムリエさんにおすすめしてもらったワインとの組み合わせも最高でした！」
+            </p>
+            <span class="testimonial-author">30代 ご夫婦 (記念日利用)</span>
+          </div>
+
+          <!-- レビュー2 -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              「代々木上原周辺でイタリアンを探していた際に見つけました。高級感がありつつも、アットホームでどこか懐かしい食堂のような空気感があり、リラックスして大好きなワインを楽しめました。前菜からメインまで非常にクオリティが高く、リピート決定です。」
+            </p>
+            <span class="testimonial-author">40代 男性 (ワイン愛好家)</span>
+          </div>
+
+          <!-- レビュー3 -->
+          <div class="testimonial-card">
+            <p class="testimonial-text">
+              「ランチタイムに伺いましたが、とてもコストパフォーマンスが良いです。手打ちパスタのもちもち食感と、デザートの濃厚なティラミスが絶品。店内は窓から明るい光が差し込んでいて、店名通り『太陽』のように明るいお店で心が温まりました。」
+            </p>
+            <span class="testimonial-author">50代 カップル (ランチ利用)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         Instagram埋め込みエリア（プレースホルダー）
+         ========================================= -->
+    <section class="instagram-section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Instagram</h2>
+          <span>@trattoria_sole</span>
+        </div>
+        
+        <!-- 美しい料理・店内の写真を6枚並べたグリッド -->
+        <div class="instagram-grid">
+          <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80" alt="Insta 1">
+            <div class="instagram-overlay"><span>♥ 142</span></div>
+          </div>
+          <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=400&q=80" alt="Insta 2">
+            <div class="instagram-overlay"><span>♥ 98</span></div>
+          </div>
+          <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=400&q=80" alt="Insta 3">
+            <div class="instagram-overlay"><span>♥ 215</span></div>
+          </div>
+          <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=80" alt="Insta 4">
+            <div class="instagram-overlay"><span>♥ 188</span></div>
+          </div>
+          <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=400&q=80" alt="Insta 5">
+            <div class="instagram-overlay"><span>♥ 130</span></div>
+          </div>
+          <div class="instagram-item">
+            <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=400&q=80" alt="Insta 6">
+            <div class="instagram-overlay"><span>♥ 270</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       フッター（全ページ共通）
+       店舗概要、営業時間、アクセス、SNSリンク
+       ========================================== -->
+  <footer>
+    <div class="container footer-content">
+      <!-- 左カラム: ブランド概要 -->
+      <div class="footer-section">
+        <h3>Trattoria SOLE</h3>
+        <p>東京・代々木上原で創業15年。<br>太陽のように明るく温かい、親しみやすい大衆食堂スタイルのイタリアンレストランです。</p>
+      </div>
+      
+      <!-- 中カラム: 営業時間とアクセス -->
+      <div class="footer-section">
+        <h3>Access & Hours</h3>
+        <p>東京都渋谷区代々木上原1-23-45<br>小田急線・東京メトロ千代田線 「代々木上原駅」南口 徒歩3分</p>
+        <p><strong>ランチ:</strong> 11:30 - 14:00 (L.O. 13:30)<br><strong>ディナー:</strong> 17:30 - 22:00 (L.O. 21:00)</p>
+        <p><strong>定休日:</strong> 月曜日（祝日の場合は翌火曜日）</p>
+      </div>
+      
+      <!-- 右カラム: SNSリンク -->
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <p>最新の営業状況や限定ワインの情報はSNSでも随時発信しております。ぜひフォローをお願いします。</p>
+        <div class="footer-sns">
+          <a href="#" target="_blank" aria-label="Instagram">IG</a>
+          <a href="#" target="_blank" aria-label="Facebook">FB</a>
+          <a href="#" target="_blank" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- コピーライト -->
+    <div class="footer-bottom">
+      <p>&copy; 2026 Trattoria SOLE. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 共通JavaScriptファイルの読み込み -->
+  <script src="main.js"></script>
+</body>
+</html>

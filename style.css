@@ -1,0 +1,1435 @@
+/* ==========================================================================
+   Trattoria SOLE - 共通スタイルシート (style.css)
+   ========================================================================== */
+
+/* Google Fontsから上品なセリフ体（明朝体風フォント）を読み込みます */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+JP:wght@400;600;700&display=swap');
+
+/* --------------------------------------------------------------------------
+   1. 変数定義（デザインシステム）
+   -------------------------------------------------------------------------- */
+:root {
+  /* 指定されたカラーパレット */
+  --color-wine-red: #722F37;    /* メインカラー：ワインレッド（上品な深みのある赤） */
+  --color-beige: #F5E6D3;       /* 背景カラー：ベージュ（温かみのある生成り色） */
+  --color-gold: #C9A96E;        /* アクセントカラー：ゴールド（高級感を演出する金） */
+  --color-dark-brown: #3E2723;  /* テキスト・ダーク背景用：ダークブラウン（引き締め色） */
+  
+  /* その他の色調 */
+  --color-white: #ffffff;
+  --color-light-beige: #FAF5EE; /* より明るいベージュ（カードなどの背景用） */
+  --color-gray: #7d7d7d;
+  --color-error: #d32f2f;       /* エラー表示用の赤 */
+  
+  /* フォント指定 */
+  --font-english: 'Cinzel', serif;       /* 英数字用：イタリアの碑文のような高貴なフォント */
+  --font-japanese: 'Noto Serif JP', serif; /* 日本語用：読みやすく上品な明朝体 */
+  
+  /* 遷移時間（トランジション） */
+  --transition-smooth: 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  --transition-fast: 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   2. リセットと基本設定
+   -------------------------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-beige);
+  color: var(--color-dark-brown);
+  font-family: var(--font-japanese);
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  opacity: 0; /* JSでフェードインさせるために初期値は透明にします */
+  transition: opacity var(--transition-smooth);
+}
+
+/* フェードイン表示用のクラス */
+body.loaded {
+  opacity: 1;
+}
+
+/* ページ遷移時のフェードアウト用のクラス */
+body.fade-out {
+  opacity: 0;
+}
+
+/* 画像の基本設定 */
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+/* リンクの基本設定 */
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+/* --------------------------------------------------------------------------
+   3. 共通レイアウト & ヘッダー・フッター
+   -------------------------------------------------------------------------- */
+/* コンテナ（コンテンツの最大幅を制限） */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ヘッダー全体 */
+header {
+  position: fixed; /* 画面上部に固定 */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background-color: rgba(62, 39, 35, 0.95); /* ダークブラウンの透過背景 */
+  color: var(--color-beige);
+  padding: 15px 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+  transition: background-color var(--transition-fast);
+}
+
+.header-container {
+  display: flex;
+  flex-direction: column; /* 上部ロゴ、下部ナビの2段構成 */
+  align-items: center;
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 店舗ロゴ */
+.logo {
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+}
+
+.logo span {
+  display: block;
+  font-size: 0.75rem;
+  font-family: var(--font-japanese);
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-top: 2px;
+  color: var(--color-beige);
+}
+
+/* ナビゲーションメニュー */
+.nav-menu {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  font-family: var(--font-english);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.nav-menu a {
+  position: relative;
+  padding: 5px 0;
+  font-weight: 600;
+}
+
+/* ホバー時にゴールドの下線が伸びるアニメーション */
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background-color: var(--color-gold);
+  transition: width var(--transition-fast);
+}
+
+.nav-menu a:hover {
+  color: var(--color-gold);
+}
+
+.nav-menu a:hover::after,
+.nav-menu li.active a::after {
+  width: 100%;
+}
+
+.nav-menu li.active a {
+  color: var(--color-gold);
+}
+
+/* 固定予約ボタン */
+.btn-reserve-fixed {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: var(--color-wine-red);
+  color: var(--color-beige);
+  padding: 10px 24px;
+  font-family: var(--font-japanese);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--color-gold);
+  border-radius: 0;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap; /* ボタン内のテキストが改行されるのを防ぎます */
+}
+
+.btn-reserve-fixed:hover {
+  background-color: var(--color-gold);
+  color: var(--color-dark-brown);
+}
+
+/* スマホ用ハンバーガーメニューボタン（デフォルト非表示） */
+.mobile-menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--color-beige);
+  font-size: 1.5rem;
+  cursor: pointer;
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* フッター全体 */
+footer {
+  background-color: var(--color-dark-brown);
+  color: var(--color-beige);
+  padding: 60px 0 30px;
+  margin-top: auto; /* コンテンツが少なくても最下部に配置 */
+  font-size: 0.9rem;
+  border-top: 2px solid var(--color-gold);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3カラムレイアウト */
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-section h3 {
+  font-family: var(--font-english);
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+  padding-bottom: 8px;
+  letter-spacing: 0.1em;
+}
+
+.footer-section p {
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.footer-sns {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.footer-sns a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(201, 169, 110, 0.5);
+  color: var(--color-gold);
+  transition: all var(--transition-fast);
+}
+
+.footer-sns a:hover {
+  background-color: var(--color-gold);
+  color: var(--color-dark-brown);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid rgba(245, 230, 211, 0.1);
+  font-size: 0.8rem;
+  color: var(--color-gray);
+}
+
+/* --------------------------------------------------------------------------
+   4. 主要コンポーネント（ボタン、見出し、全幅セクション）
+   -------------------------------------------------------------------------- */
+/* 見出しのデザイン */
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.section-title h2 {
+  font-family: var(--font-english);
+  font-size: 2.2rem;
+  color: var(--color-wine-red);
+  letter-spacing: 0.15em;
+  margin-bottom: 8px;
+}
+
+.section-title span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--color-gold);
+  font-family: var(--font-japanese);
+  letter-spacing: 0.2em;
+}
+
+/* 装飾用の金線 */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 2px;
+  background-color: var(--color-gold);
+  margin: 15px auto 0;
+}
+
+/* 標準的なボタン */
+.btn-gold {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--color-wine-red);
+  border: 1px solid var(--color-wine-red);
+  padding: 12px 36px;
+  font-family: var(--font-japanese);
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  transition: all var(--transition-smooth);
+  position: relative;
+  z-index: 1;
+}
+
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background-color: var(--color-wine-red);
+  z-index: -1;
+  transition: width var(--transition-smooth);
+}
+
+.btn-gold:hover {
+  color: var(--color-beige);
+}
+
+.btn-gold:hover::before {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   5. トップページ固有のスタイル
+   -------------------------------------------------------------------------- */
+/* メインエリア上部余白（固定ヘッダー分） */
+main {
+  margin-top: 100px; /* ヘッダーの高さ分、全体を下げる */
+}
+
+/* ヒーローセクション */
+.hero {
+  position: relative;
+  height: calc(100vh - 100px); /* 画面いっぱいに表示 */
+  min-height: 500px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(62, 39, 35, 0.4), rgba(62, 39, 35, 0.6)), 
+                    url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80'); /* 内装写真 */
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.9);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  color: var(--color-beige);
+  padding: 0 20px;
+  max-width: 800px;
+}
+
+.hero-logo {
+  font-family: var(--font-english);
+  font-size: 2rem; /* ロゴを小さく調整 */
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-beige);
+  margin-top: 20px; /* キャッチコピーとの間隔 */
+  margin-bottom: 0;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.5);
+  border-top: 1px solid var(--color-gold); /* 区切り線を上側に配置 */
+  display: inline-block;
+  padding-top: 15px;
+  padding-bottom: 0;
+}
+
+.hero-tagline {
+  font-family: var(--font-japanese);
+  font-size: 2.2rem; /* キャッチコピーを大きく調整 */
+  font-weight: 600;
+  line-height: 1.8;
+  letter-spacing: 0.2em;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+/* セクション基本設定 */
+.section-padding {
+  padding: 100px 0;
+}
+
+/* シェフのこだわり（全幅を意識したレイアウト） */
+.chef-section {
+  background-color: var(--color-light-beige);
+}
+
+.chef-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.chef-image {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--color-gold);
+  line-height: 0;
+}
+
+.chef-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+}
+
+.chef-story h3 {
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  color: var(--color-wine-red);
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+
+.chef-story h3 span {
+  display: block;
+  font-family: var(--font-japanese);
+  font-size: 1.1rem;
+  color: var(--color-dark-brown);
+  margin-top: 5px;
+}
+
+.chef-story p {
+  margin-bottom: 20px;
+  color: var(--color-dark-brown);
+  text-align: justify;
+}
+
+/* 季節のおすすめ（全幅で写真を大きく見せる） */
+.recommend-item {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  background-color: var(--color-white);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+  margin-bottom: 60px;
+  overflow: hidden;
+  border: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+/* 写真と文章を交互に並べる（リバース） */
+.recommend-item:nth-child(even) {
+  grid-template-columns: 1fr 1.2fr;
+}
+
+.recommend-item:nth-child(even) .recommend-image {
+  order: 2;
+}
+
+.recommend-image img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.recommend-item:hover .recommend-image img {
+  transform: scale(1.03); /* ホバー時に画像を少しズーム */
+}
+
+.recommend-info {
+  padding: 60px;
+}
+
+.recommend-tag {
+  display: inline-block;
+  background-color: var(--color-wine-red);
+  color: var(--color-beige);
+  font-size: 0.75rem;
+  padding: 3px 12px;
+  margin-bottom: 15px;
+  letter-spacing: 0.1em;
+}
+
+.recommend-title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: var(--color-wine-red);
+}
+
+.recommend-desc {
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+  color: var(--color-dark-brown);
+}
+
+/* コースプレビュー */
+.courses-section {
+  background-color: var(--color-dark-brown);
+  color: var(--color-beige);
+  border-top: 1px solid var(--color-gold);
+  border-bottom: 1px solid var(--color-gold);
+}
+
+.courses-section .section-title h2 {
+  color: var(--color-beige);
+}
+
+.course-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.course-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  padding: 50px 30px;
+  text-align: center;
+  transition: all var(--transition-smooth);
+}
+
+.course-card:hover {
+  background-color: rgba(201, 169, 110, 0.08);
+  border-color: var(--color-gold);
+  transform: translateY(-5px);
+}
+
+.course-card-title {
+  font-family: var(--font-english);
+  font-size: 1.5rem;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+  letter-spacing: 0.1em;
+}
+
+.course-card-jp {
+  font-size: 0.9rem;
+  color: var(--color-beige);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.course-card-price {
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  color: var(--color-beige);
+  font-weight: 600;
+  margin-bottom: 25px;
+  border-top: 1px dashed rgba(245, 230, 211, 0.2);
+  border-bottom: 1px dashed rgba(245, 230, 211, 0.2);
+  padding: 10px 0;
+}
+
+.course-card-desc {
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: rgba(245, 230, 211, 0.8);
+}
+
+/* お客様の声 */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.testimonial-card {
+  background-color: var(--color-white);
+  padding: 40px 30px;
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-card::before {
+  content: '“';
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  font-family: var(--font-english);
+  font-size: 5rem;
+  color: rgba(114, 47, 55, 0.08);
+  line-height: 1;
+}
+
+.testimonial-text {
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  line-height: 1.8;
+  color: var(--color-dark-brown);
+  z-index: 1;
+}
+
+.testimonial-author {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--color-wine-red);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* インスタグラムエリア（プレースホルダー） */
+.instagram-section {
+  background-color: var(--color-light-beige);
+  padding-bottom: 100px;
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.instagram-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.instagram-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-smooth);
+}
+
+.instagram-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(114, 47, 55, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-beige);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.instagram-item:hover img {
+  transform: scale(1.05);
+}
+
+.instagram-item:hover .instagram-overlay {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   6. メニューページ固有のスタイル
+   -------------------------------------------------------------------------- */
+/* アラカルトメニュー表 */
+.menu-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 60px 40px;
+  margin-bottom: 80px;
+}
+
+.menu-category h3 {
+  font-family: var(--font-english);
+  font-size: 1.6rem;
+  color: var(--color-wine-red);
+  margin-bottom: 25px;
+  border-bottom: 2px solid var(--color-gold);
+  padding-bottom: 5px;
+  letter-spacing: 0.05em;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.menu-category h3 span {
+  font-family: var(--font-japanese);
+  font-size: 0.9rem;
+  color: var(--color-dark-brown);
+  font-weight: normal;
+  letter-spacing: 0.1em;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* 高級レストラン風の点線つなぎ */
+.menu-item-name {
+  flex-grow: 1;
+  position: relative;
+  overflow: hidden;
+  margin-right: 10px;
+}
+
+.menu-item-name::after {
+  content: " . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . font-family: var(--font-english);
+  color: var(--color-wine-red);
+}
+
+.menu-item-price {
+  font-family: var(--font-english);
+  color: var(--color-wine-red);
+  padding-left: 10px;
+}
+
+.menu-item-desc {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  margin-top: 5px;
+}
+
+/* メニューのコースセクション */
+.menu-courses {
+  background-color: var(--color-light-beige);
+  padding: 80px 0;
+  border-top: 1px solid rgba(201, 169, 110, 0.2);
+}
+
+.course-detailed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.course-detailed-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gold);
+  padding: 40px 30px;
+  position: relative;
+  transition: transform var(--transition-smooth);
+}
+
+.course-detailed-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.08);
+}
+
+.course-detailed-tag {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-55%);
+  background-color: var(--color-wine-red);
+  color: var(--color-beige);
+  padding: 3px 20px;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  border: 1px solid var(--color-gold);
+}
+
+.course-detailed-title {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.course-detailed-title h4 {
+  font-family: var(--font-english);
+  font-size: 1.5rem;
+  color: var(--color-wine-red);
+  letter-spacing: 0.05em;
+}
+
+.course-detailed-title span {
+  font-size: 0.9rem;
+  color: var(--color-gray);
+  display: block;
+}
+
+.course-detailed-price {
+  text-align: center;
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  color: var(--color-wine-red);
+  font-weight: 600;
+  margin: 15px 0 25px;
+  border-top: 1px solid rgba(201, 169, 110, 0.3);
+  border-bottom: 1px solid rgba(201, 169, 110, 0.3);
+  padding: 8px 0;
+}
+
+.course-detailed-menu {
+  list-style: none;
+  font-size: 0.9rem;
+  color: var(--color-dark-brown);
+  line-height: 2.2;
+}
+
+.course-detailed-menu li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.course-detailed-menu li::before {
+  content: '・';
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+}
+
+/* --------------------------------------------------------------------------
+   7. ワインページ固有のスタイル
+   -------------------------------------------------------------------------- */
+/* ソムリエ紹介 */
+.sommelier-section {
+  background-color: var(--color-light-beige);
+}
+
+.sommelier-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.sommelier-image {
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  line-height: 0;
+}
+
+.sommelier-image img {
+  width: 100%;
+  height: 480px;
+  object-fit: cover;
+}
+
+.sommelier-info h3 {
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  color: var(--color-wine-red);
+  margin-bottom: 5px;
+  letter-spacing: 0.05em;
+}
+
+.sommelier-info .title-jp {
+  font-size: 0.9rem;
+  color: var(--color-gold);
+  margin-bottom: 25px;
+  display: block;
+}
+
+.sommelier-message {
+  font-style: italic;
+  font-size: 1.1rem;
+  border-left: 3px solid var(--color-wine-red);
+  padding-left: 20px;
+  margin-bottom: 25px;
+  color: var(--color-dark-brown);
+  line-height: 1.8;
+}
+
+.sommelier-text {
+  font-size: 0.95rem;
+}
+
+/* ワインリスト */
+.winelist-section {
+  background-color: var(--color-white);
+}
+
+.wine-categories {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 60px;
+}
+
+.wine-category-title {
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  color: var(--color-wine-red);
+  border-bottom: 2px solid var(--color-gold);
+  padding-bottom: 8px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.wine-category-title span {
+  font-family: var(--font-japanese);
+  font-size: 1rem;
+  color: var(--color-dark-brown);
+}
+
+.wine-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px 40px;
+}
+
+.wine-item {
+  border-bottom: 1px dashed rgba(201, 169, 110, 0.3);
+  padding-bottom: 15px;
+}
+
+.wine-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 5px;
+}
+
+.wine-name-en {
+  font-family: var(--font-english);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--color-wine-red);
+}
+
+.wine-prices {
+  font-family: var(--font-english);
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wine-name-jp {
+  font-size: 0.85rem;
+  color: var(--color-dark-brown);
+  margin-bottom: 5px;
+}
+
+.wine-detail {
+  font-size: 0.8rem;
+  color: var(--color-gray);
+  display: flex;
+  gap: 15px;
+}
+
+/* ペアリング提案 */
+.pairing-section {
+  background-color: var(--color-light-beige);
+}
+
+.pairing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.pairing-card {
+  background-color: var(--color-white);
+  border: 1px solid rgba(201, 169, 110, 0.2);
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.03);
+}
+
+.pairing-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 200px;
+  gap: 2px;
+  background-color: var(--color-gold);
+}
+
+.pairing-images img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pairing-info {
+  padding: 30px;
+}
+
+.pairing-title {
+  font-family: var(--font-japanese);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-wine-red);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.pairing-combination {
+  background-color: var(--color-light-beige);
+  padding: 15px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 0.85rem;
+}
+
+.pairing-combination p {
+  margin-bottom: 5px;
+}
+
+.pairing-combination strong {
+  color: var(--color-wine-red);
+}
+
+.pairing-desc {
+  font-size: 0.85rem;
+  color: var(--color-dark-brown);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   8. 予約ページ固有のスタイル
+   -------------------------------------------------------------------------- */
+.reserve-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+/* 予約フォーム */
+.reserve-form-container {
+  background-color: var(--color-white);
+  padding: 40px;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 10px 30px rgba(62, 39, 35, 0.05);
+}
+
+.form-group {
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--color-wine-red);
+}
+
+.form-group label span {
+  color: var(--color-error);
+  margin-left: 5px;
+  font-size: 0.75rem;
+}
+
+/* インプット関連共通スタイル */
+.form-control {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid rgba(62, 39, 35, 0.2);
+  background-color: var(--color-light-beige);
+  color: var(--color-dark-brown);
+  font-family: var(--font-japanese);
+  font-size: 0.95rem;
+  border-radius: 0; /* シャープな角 */
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-wine-red);
+  box-shadow: 0 0 0 3px rgba(114, 47, 55, 0.1);
+}
+
+/* 横並びの入力項目（日付と時間、人数など） */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* アレルギー・ご要望用 */
+textarea.form-control {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* エラーメッセージ用 */
+.error-message {
+  color: var(--color-error);
+  font-size: 0.8rem;
+  margin-top: 5px;
+  display: none; /* 初期は非表示 */
+}
+
+/* インプットが不正な場合 */
+.form-control.is-invalid {
+  border-color: var(--color-error);
+  background-color: rgba(211, 47, 47, 0.02);
+}
+
+/* 送信ボタン */
+.btn-submit {
+  width: 100%;
+  background-color: var(--color-wine-red);
+  color: var(--color-beige);
+  border: 1px solid var(--color-gold);
+  padding: 15px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: all var(--transition-smooth);
+}
+
+.btn-submit:hover {
+  background-color: var(--color-gold);
+  color: var(--color-dark-brown);
+}
+
+/* 電話予約案内とポリシー */
+.reserve-info-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.info-card {
+  background-color: var(--color-light-beige);
+  padding: 30px;
+  border: 1px solid rgba(201, 169, 110, 0.3);
+}
+
+.info-card h3 {
+  font-family: var(--font-japanese);
+  font-size: 1.2rem;
+  color: var(--color-wine-red);
+  margin-bottom: 15px;
+  border-left: 3px solid var(--color-wine-red);
+  padding-left: 10px;
+}
+
+.tel-number {
+  font-family: var(--font-english);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-wine-red);
+  margin-top: 5px;
+  display: block;
+}
+
+.policy-list {
+  font-size: 0.85rem;
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.policy-list li {
+  margin-bottom: 10px;
+}
+
+/* アクセスマップ */
+.map-container {
+  height: 300px;
+  background-color: rgba(62, 39, 35, 0.1);
+  border: 1px solid rgba(201, 169, 110, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.map-placeholder {
+  text-align: center;
+  color: var(--color-gray);
+  padding: 20px;
+}
+
+.map-placeholder i {
+  font-size: 2rem;
+  color: var(--color-gold);
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* 送信完了ポップアップ（モーダル） */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-fast);
+}
+
+.modal.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background-color: var(--color-beige);
+  border: 2px solid var(--color-gold);
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+.modal-icon {
+  font-size: 3rem;
+  color: var(--color-wine-red);
+  margin-bottom: 20px;
+}
+
+.modal-content h3 {
+  font-size: 1.4rem;
+  color: var(--color-wine-red);
+  margin-bottom: 15px;
+}
+
+.modal-content p {
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+  color: var(--color-dark-brown);
+}
+
+/* --------------------------------------------------------------------------
+   9. レレスポンシブ対応（メディアクエリ）
+   -------------------------------------------------------------------------- */
+
+/* タブレットサイズ（992px以下） */
+@media (max-width: 992px) {
+  main {
+    margin-top: 80px;
+  }
+  
+  header {
+    padding: 10px 0;
+  }
+  
+  .header-container {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    margin-bottom: 0;
+    font-size: 1.6rem;
+  }
+  
+  .logo span {
+    font-size: 0.65rem;
+  }
+  
+  /* PC用ナビを非表示にし、スマホ用ナビのスタイルを準備 */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: -100%; /* 初期は画面の右に隠す */
+    width: 280px;
+    height: 100vh;
+    background-color: var(--color-dark-brown);
+    flex-direction: column;
+    padding: 100px 40px;
+    gap: 30px;
+    box-shadow: -5px 0 20px rgba(0,0,0,0.3);
+    transition: right var(--transition-smooth);
+    z-index: 999;
+  }
+  
+  .nav-menu.is-active {
+    right: 0; /* メニュー表示 */
+  }
+  
+  .mobile-menu-toggle {
+    display: block; /* ハンバーガーボタンを表示 */
+    z-index: 1000;
+  }
+  
+  .btn-reserve-fixed {
+    position: static;
+    transform: none;
+    margin-right: 50px; /* ハンバーガーボタンと被らないように調整 */
+  }
+  
+  /* グリッドレイアウトを2カラムまたは1カラムへ */
+  .chef-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .chef-image img {
+    height: 400px;
+  }
+  
+  .recommend-item,
+  .recommend-item:nth-child(even) {
+    grid-template-columns: 1fr;
+  }
+  
+  .recommend-item:nth-child(even) .recommend-image {
+    order: 0;
+  }
+  
+  .recommend-image img {
+    height: 350px;
+  }
+  
+  .recommend-info {
+    padding: 40px;
+  }
+  
+  .course-preview-grid,
+  .testimonials-grid,
+  .course-detailed-grid,
+  .pairing-grid {
+    grid-template-columns: 1fr; /* 縦並びに変更 */
+    gap: 45px;
+  }
+  
+  .menu-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .sommelier-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .sommelier-image img {
+    height: 400px;
+  }
+  
+  .wine-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .reserve-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .instagram-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* スマートフォンサイズ（576px以下） */
+@media (max-width: 576px) {
+  .logo {
+    font-size: 1.4rem;
+  }
+  
+  .btn-reserve-fixed {
+    padding: 8px 16px;
+    font-size: 0.75rem;
+    margin-right: 40px;
+    white-space: nowrap; /* スマホ画面でも改行を防ぎます */
+  }
+  
+  .hero-logo {
+    font-size: 1.3rem; /* スマホ用ロゴサイズを縮小 */
+    margin-top: 15px;
+    padding-top: 10px;
+  }
+  
+  .hero-tagline {
+    font-size: 1.4rem; /* スマホ用キャッチコピーサイズを拡大 */
+    line-height: 1.6;
+  }
+  
+  .section-title h2 {
+    font-size: 1.8rem;
+  }
+  
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  
+  .reserve-form-container {
+    padding: 25px 20px;
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .modal-content {
+    padding: 30px 20px;
+  }
+}

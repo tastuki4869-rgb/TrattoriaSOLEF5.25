@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trattoria SOLE（トラットリア　ソーレ）のワインリスト。イタリア全土から厳選した赤ワイン、白ワイン、スパークリングワインをご用意。シニアソムリエによるお料理とのペアリング提案もご紹介しています。">
+  <title>Wine List | Trattoria SOLE - ソムリエ厳選のイタリアワイン</title>
+  <!-- 共通スタイルシートの読み込み -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       ヘッダー（全ページ共通）
+       ========================================== -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        Trattoria SOLE
+        <span>トラットリア　ソーレ</span>
+      </div>
+      <button class="mobile-menu-toggle" aria-label="メニューを開く">☰</button>
+      <a href="reserve.html" class="btn-reserve-fixed">ご予約</a>
+      
+      <!-- ナビゲーション（WINE項目をactiveに） -->
+      <ul class="nav-menu">
+        <li><a href="index.html">TOP</a></li>
+        <li><a href="menu.html">MENU</a></li>
+        <li class="active"><a href="wine.html">WINE</a></li>
+        <li><a href="reserve.html">RESERVE</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         サブヒーロー（ワインページ用の見出しヘッダー）
+         ========================================== -->
+    <section class="hero" style="height: 300px; min-height: 300px;">
+      <!-- 背景に上品なワイングラスの写真を使用 -->
+      <div class="hero-bg" style="background-image: linear-gradient(rgba(62, 39, 35, 0.5), rgba(62, 39, 35, 0.7)), url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div class="hero-content">
+        <h1 class="hero-logo" style="font-size: 3rem; margin-bottom: 5px;">Wine Selection</h1>
+        <p class="hero-tagline" style="font-size: 1rem; letter-spacing: 0.1em;">ソムリエ厳選ワイン</p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ソムリエ紹介セクション
+         ========================================== -->
+    <section class="sommelier-section section-padding">
+      <div class="container">
+        <div class="sommelier-grid">
+          <!-- ソムリエの写真 -->
+          <div class="sommelier-image">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="シニアソムリエ 長谷川">
+          </div>
+          <!-- ソムリエ紹介テキスト -->
+          <div class="sommelier-info">
+            <div class="section-title" style="text-align: left; margin-bottom: 20px;">
+              <h2>Our Sommelier</h2>
+              <span style="text-align: left; margin-left: 0;">ソムリエ紹介</span>
+            </div>
+            <h3>長谷川 美香 <span>Mika Hasegawa</span></h3>
+            <span class="title-jp">J.S.A.認定 シニアソムリエ</span>
+            
+            <p class="sommelier-message">
+              「ワインは、料理というパズルを完成させるための最後のピースです。」
+            </p>
+            
+            <p class="sommelier-text" style="margin-bottom: 15px;">
+              トラットリア・ソーレでは、イタリア全20州からその土地の気候や文化が詰まった『土着品種（その地域特有のブドウ）』を中心にワインをセレクトしております。北イタリアの洗練されたエレガントな赤から、南イタリアの太陽を浴びたパワフルで濃厚な白まで、常時50種類以上のボトルを用意しています。
+            </p>
+            <p class="sommelier-text">
+              「ワインに詳しくないから緊張する…」という方もどうぞご安心ください。その日の気分やお好みの味わい、あるいはご注文されたお料理に合わせて、最高の一杯をご提案いたします。バイザグラス（グラスワイン）も豊富ですので、一杯ずつ異なるペアリングもお楽しみいただけます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ワインリスト（赤5種、白4種、泡3種）
+         ========================================== -->
+    <section class="winelist-section section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Wine List</h2>
+          <span>厳選ワインリスト</span>
+        </div>
+
+        <div class="wine-categories">
+          
+          <!-- 赤ワイン（Red Wine）5種 -->
+          <div class="wine-category">
+            <h3 class="wine-category-title">Red Wine <span>赤ワイン</span></h3>
+            <div class="wine-grid">
+              
+              <!-- 赤1 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Chianti Classico Riserva</span>
+                  <span class="wine-prices">Glass ¥1,200 / Bottle ¥6,800</span>
+                </div>
+                <p class="wine-name-jp">キャンティ・クラシコ・リゼルヴァ (トスカーナ州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：サンジョヴェーゼ</span>
+                  <span>味わい：ミディアム〜フルボディ</span>
+                </div>
+              </div>
+              
+              <!-- 赤2 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Barolo DOCG</span>
+                  <span class="wine-prices">Glass ¥1,800 / Bottle ¥11,000</span>
+                </div>
+                <p class="wine-name-jp">バローロ (ピエモンテ州) 〜イタリアワインの王様〜</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：ネッビオーロ</span>
+                  <span>味わい：フルボディ</span>
+                </div>
+              </div>
+
+              <!-- 赤3 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Montepulciano d'Abruzzo</span>
+                  <span class="wine-prices">Glass ¥900 / Bottle ¥4,500</span>
+                </div>
+                <p class="wine-name-jp">モンテプルチアーノ・ダブルッツォ (アブルッツォ州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：モンテプルチアーノ</span>
+                  <span>味わい：ミディアムボディ</span>
+                </div>
+              </div>
+
+              <!-- 赤4 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Primitivo di Manduria</span>
+                  <span class="wine-prices">Glass ¥1,100 / Bottle ¥5,800</span>
+                </div>
+                <p class="wine-name-jp">プリミティーヴォ・ディ・マンドゥーリア (プーリア州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：プリミティーヴォ</span>
+                  <span>味わい：フルボディ (果実味豊か)</span>
+                </div>
+              </div>
+
+              <!-- 赤5 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Valpolicella Ripasso</span>
+                  <span class="wine-prices">Glass ¥1,300 / Bottle ¥7,500</span>
+                </div>
+                <p class="wine-name-jp">ヴァルポリチェッラ・リパッソ (ヴェネト州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：コルヴィーナ</span>
+                  <span>味わい：フルボディ</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 白ワイン（White Wine）4種 -->
+          <div class="wine-category">
+            <h3 class="wine-category-title" style="margin-top: 40px;">White Wine <span>白ワイン</span></h3>
+            <div class="wine-grid">
+              
+              <!-- 白1 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Soave Classico DOC</span>
+                  <span class="wine-prices">Glass ¥900 / Bottle ¥4,500</span>
+                </div>
+                <p class="wine-name-jp">ソアーヴェ・クラシコ (ヴェネト州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：ガルガーネガ</span>
+                  <span>味わい：辛口・すっきり</span>
+                </div>
+              </div>
+              
+              <!-- 白2 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Gavi di Gavi DOCG</span>
+                  <span class="wine-prices">Glass ¥1,200 / Bottle ¥6,500</span>
+                </div>
+                <p class="wine-name-jp">ガヴィ・ディ・ガヴィ (ピエモンテ州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：コルテーゼ</span>
+                  <span>味わい：辛口・フルーティー</span>
+                </div>
+              </div>
+
+              <!-- 白3 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Vermentino di Sardegna</span>
+                  <span class="wine-prices">Glass ¥1,000 / Bottle ¥5,200</span>
+                </div>
+                <p class="wine-name-jp">ヴェルメンティーノ・ディ・サルデーニャ (サルデーニャ州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：ヴェルメンティーノ</span>
+                  <span>味わい：辛口・豊かなミネラル感</span>
+                </div>
+              </div>
+
+              <!-- 白4 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Fiano di Avellino</span>
+                  <span class="wine-prices">Glass ¥1,300 / Bottle ¥7,200</span>
+                </div>
+                <p class="wine-name-jp">フィアーノ・ディ・アヴェッリーノ (カンパーニア州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：フィアーノ</span>
+                  <span>味わい：辛口・コクのある味わい</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- スパークリングワイン（Sparkling Wine）3種 -->
+          <div class="wine-category">
+            <h3 class="wine-category-title" style="margin-top: 40px;">Sparkling Wine <span>スパークリングワイン</span></h3>
+            <div class="wine-grid">
+              
+              <!-- 泡1 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Prosecco Spumante Extra Dry</span>
+                  <span class="wine-prices">Glass ¥950 / Bottle ¥4,800</span>
+                </div>
+                <p class="wine-name-jp">プロセッコ・スプマンテ (ヴェネト州)</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：グレーラ</span>
+                  <span>味わい：辛口・爽やかな泡立ち</span>
+                </div>
+              </div>
+              
+              <!-- 泡2 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Franciacorta Brut DOCG</span>
+                  <span class="wine-prices">Glass ¥1,600 / Bottle ¥9,800</span>
+                </div>
+                <p class="wine-name-jp">フランチャコルタ・ブリュット (ロンバルディア州) 〜瓶内二次発酵〜</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：シャルドネ、ピノ・ネロ</span>
+                  <span>味わい：辛口・きめ細かくクリーミー</span>
+                </div>
+              </div>
+
+              <!-- 泡3 -->
+              <div class="wine-item">
+                <div class="wine-item-header">
+                  <span class="wine-name-en">Moscato d'Asti DOCG (Sweet)</span>
+                  <span class="wine-prices">Glass ¥900 / Bottle ¥4,500</span>
+                </div>
+                <p class="wine-name-jp">モスカート・ダスティ (ピエモンテ州) 〜微発泡甘口〜</p>
+                <div class="wine-detail">
+                  <span>ブドウ品種：モスカート・ビアンコ</span>
+                  <span>味わい：甘口・マスカットの華やかな香り</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         ペアリング提案（3セット、画像付きで分かりやすく）
+         ========================================= -->
+    <section class="pairing-section section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>Sommelier's Pairings</h2>
+          <span>ソムリエおすすめのペアリング</span>
+        </div>
+
+        <div class="pairing-grid">
+          
+          <!-- ペアリング 1 -->
+          <div class="pairing-card">
+            <div class="pairing-images">
+              <img src="https://images.unsplash.com/photo-1541532713592-79a0317b6b77?auto=format&fit=crop&w=400&q=80" alt="カルパッチョ">
+              <img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=400&q=80" alt="白ワイン">
+            </div>
+            <div class="pairing-info">
+              <div class="pairing-title">海の恵みとミネラルの調和</div>
+              <div class="pairing-combination">
+                <p>料理：<strong>旬魚のカルパッチョ</strong> (¥1,800)</p>
+                <p>ワイン：<strong>ヴェルメンティーノ</strong> (Glass ¥1,000)</p>
+              </div>
+              <p class="pairing-desc">
+                サルデーニャ島などの沿岸部で造られるヴェルメンティーノ種は、ほのかな塩気と豊かなミネラルを含んでいます。朝捕れの新鮮な白身魚の甘みをオリーブオイルと共に引き立て、まるでシチリアの海風を感じるような爽やかなマリアージュを楽しめます。
+              </p>
+            </div>
+          </div>
+
+          <!-- ペアリング 2 -->
+          <div class="pairing-card">
+            <div class="pairing-images">
+              <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" alt="タリアータ">
+              <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=400&q=80" alt="赤ワイン">
+            </div>
+            <div class="pairing-info">
+              <div class="pairing-title">赤身肉の旨味を倍増させるクラシック</div>
+              <div class="pairing-combination">
+                <p>料理：<strong>和牛のタリアータ</strong> (¥3,500)</p>
+                <p>ワイン：<strong>キャンティ・クラシコ</strong> (Glass ¥1,200)</p>
+              </div>
+              <p class="pairing-desc">
+                トスカーナ州の代表格であるサンジョヴェーゼ種特有の心地よい渋み（タンニン）と上品な酸味が、黒毛和牛のジューシーな赤身肉の脂をすっきりと洗い流します。バルサミコソースとの酸味の相乗効果も極上で、ワインが進む組み合わせです。
+              </p>
+            </div>
+          </div>
+
+          <!-- ペアリング 3 -->
+          <div class="pairing-card">
+            <div class="pairing-images">
+              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=80" alt="ティラミス">
+              <img src="https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=400&q=80" alt="スパークリング甘口">
+            </div>
+            <div class="pairing-info">
+              <div class="pairing-title">ほろ苦さと甘美な泡の出会い</div>
+              <div class="pairing-combination">
+                <p>料理：<strong>特製クラシック・ティラミス</strong> (¥800)</p>
+                <p>ワイン：<strong>モスカート・ダスティ</strong> (Glass ¥900)</p>
+              </div>
+              <p class="pairing-desc">
+                エスプレッソが香るほろ苦いティラミスと、微発泡の甘口モスカート・ダスティは、イタリアでも人気の高いドルチェ・ペアリングです。マスカット特有の華やかでフルーティーな甘みが、マスカルポーネのミルキーな脂肪分と完璧に調和します。
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       フッター（全ページ共通）
+       ========================================== -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Trattoria SOLE</h3>
+        <p>東京・代々木上原で創業15年。<br>太陽のように明るく温かい、親しみやすい大衆食堂スタイルのイタリアンレストランです。</p>
+      </div>
+      <div class="footer-section">
+        <h3>Access & Hours</h3>
+        <p>東京都渋谷区代々木上原1-23-45<br>小田急線・東京メトロ千代田線 「代々木上原駅」南口 徒歩3分</p>
+        <p><strong>ランチ:</strong> 11:30 - 14:00 (L.O. 13:30)<br><strong>ディナー:</strong> 17:30 - 22:00 (L.O. 21:00)</p>
+        <p><strong>定休日:</strong> 月曜日（祝日の場合は翌火曜日）</p>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <p>最新の営業状況や限定ワインの情報はSNSでも随時発信しております。ぜひフォローをお願いします。</p>
+        <div class="footer-sns">
+          <a href="#" target="_blank" aria-label="Instagram">IG</a>
+          <a href="#" target="_blank" aria-label="Facebook">FB</a>
+          <a href="#" target="_blank" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Trattoria SOLE. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 共通JavaScriptファイルの読み込み -->
+  <script src="main.js"></script>
+</body>
+</html>

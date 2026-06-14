@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Trattoria SOLE（トラットリア　ソーレ）のメニュー一覧。こだわりの自家製パスタ、新鮮な旬魚を使ったアクアパッツァ、イタリア修行で培った伝統のアラカルトメニューや、記念日にぴったりの特別コースをご紹介します。">
+  <title>Menu | Trattoria SOLE - 代々木上原で味わう本格イタリアンメニュー</title>
+  <!-- 共通スタイルシートの読み込み -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       ヘッダー（全ページ共通）
+       ========================================== -->
+  <header>
+    <div class="header-container">
+      <div class="logo">
+        Trattoria SOLE
+        <span>トラットリア　ソーレ</span>
+      </div>
+      <button class="mobile-menu-toggle" aria-label="メニューを開く">☰</button>
+      <a href="reserve.html" class="btn-reserve-fixed">ご予約</a>
+      
+      <!-- ナビゲーション（MENU項目をactiveに） -->
+      <ul class="nav-menu">
+        <li><a href="index.html">TOP</a></li>
+        <li class="active"><a href="menu.html">MENU</a></li>
+        <li><a href="wine.html">WINE</a></li>
+        <li><a href="reserve.html">RESERVE</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================
+         サブヒーロー（メニューページ用の見出しヘッダー）
+         ========================================== -->
+    <section class="hero" style="height: 300px; min-height: 300px;">
+      <!-- 背景に美味しそうなパスタの写真を使用 -->
+      <div class="hero-bg" style="background-image: linear-gradient(rgba(62, 39, 35, 0.5), rgba(62, 39, 35, 0.7)), url('https://images.unsplash.com/photo-1546548970-71785318a17b?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div class="hero-content">
+        <h1 class="hero-logo" style="font-size: 3rem; margin-bottom: 5px;">Our Menu</h1>
+        <p class="hero-tagline" style="font-size: 1rem; letter-spacing: 0.1em;">お料理メニュー</p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         アラカルトメニューセクション
+         ========================================== -->
+    <section class="menu-section section-padding">
+      <div class="container">
+        <div class="section-title">
+          <h2>A la Carte</h2>
+          <span>アラカルト（単品料理）</span>
+        </div>
+
+        <div class="menu-container">
+          
+          <!-- 前菜（Antipasto） -->
+          <div class="menu-category">
+            <h3>Antipasto <span>前菜</span></h3>
+            <div class="menu-list">
+              <!-- カプレーゼ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">完熟トマトと水牛モッツァレラのカプレーゼ</span>
+                  <span class="menu-item-price">¥1,200</span>
+                </div>
+                <p class="menu-item-desc">イタリア直輸入の濃厚な水牛のチーズと、糖度の高いアメーラトマトを合わせた定番前菜。</p>
+              </div>
+              <!-- 生ハムとルッコラ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">パルマ産18ヶ月熟成プロシュートとルッコラ</span>
+                  <span class="menu-item-price">¥1,500</span>
+                </div>
+                <p class="menu-item-desc">極薄にスライスした薫り高い生ハムと、有機ルッコラの野生的な苦味が相性抜群です。</p>
+              </div>
+              <!-- カルパッチョ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">豊洲市場直送 旬魚のカルパッチョ</span>
+                  <span class="menu-item-price">¥1,800</span>
+                </div>
+                <p class="menu-item-desc">その日に仕入れた新鮮な白身魚を、シチリア産塩とレモン、特選オリーブオイルでさっぱりと。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- パスタ（Pasta） -->
+          <div class="menu-category">
+            <h3>Pasta <span>パスタ</span></h3>
+            <div class="menu-list">
+              <!-- ボロネーゼ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">自家製タリアテッレ 赤ワインで煮込んだボロネーゼ</span>
+                  <span class="menu-item-price">¥1,600</span>
+                </div>
+                <p class="menu-item-desc">和牛すね肉の旨味を凝縮させた自慢のミートソースと、手打ち平打ち麺の絡みをお楽しみください。</p>
+              </div>
+              <!-- ボンゴレビアンコ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">あさりと白ワインのボンゴレビアンコ</span>
+                  <span class="menu-item-price">¥1,800</span>
+                </div>
+                <p class="menu-item-desc">ふっくらした大粒のアサリを贅沢に使用。ニンニクと白ワインの風味が効いた極上スープパスタ。</p>
+              </div>
+              <!-- カルボナーラ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">黒トリュフ香る濃厚カルボナーラ</span>
+                  <span class="menu-item-price">¥2,200</span>
+                </div>
+                <p class="menu-item-desc">厳選卵とグアンチャーレ（豚頬肉の塩漬け）、羊乳チーズを使用し、黒トリュフを散らした高級仕立て。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- メイン（Secondo Piatto） -->
+          <div class="menu-category">
+            <h3>Secondo Piatto <span>メインディッシュ</span></h3>
+            <div class="menu-list">
+              <!-- カツレツ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">仔牛のミラノ風カツレツ</span>
+                  <span class="menu-item-price">¥2,800</span>
+                </div>
+                <p class="menu-item-desc">細かく叩き伸ばした柔らかい仔牛肉に細かな衣をつけ、澄ましバターで香ばしく揚げ焼きにしました。</p>
+              </div>
+              <!-- アクアパッツァ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">鮮魚とアサリ、ドライトマトのアクアパッツァ</span>
+                  <span class="menu-item-price">¥2,600</span>
+                </div>
+                <p class="menu-item-desc">一匹丸ごとの旬魚を、アサリの出汁、オリーブ、ケッパー、トマトと共に豪快に煮込んだ南イタリアの味。</p>
+              </div>
+              <!-- タリアータ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">黒毛和牛のタリアータ 熟成バルサミコソース</span>
+                  <span class="menu-item-price">¥3,500</span>
+                </div>
+                <p class="menu-item-desc">宮崎県産黒毛和牛の上質な赤身をジューシーにローストし、20年熟成のバルサミコを合わせました。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ドルチェ（Dolce） -->
+          <div class="menu-category">
+            <h3>Dolce <span>デザート</span></h3>
+            <div class="menu-list">
+              <!-- ティラミス -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">SOLE特製 クラシック・ティラミス</span>
+                  <span class="menu-item-price">¥800</span>
+                </div>
+                <p class="menu-item-desc">マスカルポーネチーズのコクと、エスプレッソを染み込ませたスポンジのほろ苦さが絶妙な大人の味。</p>
+              </div>
+              <!-- パンナコッタ -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">バニラ香るなめらかパンナコッタ</span>
+                  <span class="menu-item-price">¥700</span>
+                </div>
+                <p class="menu-item-desc">生クリームのまろやかな甘みに、甘酸っぱいベリーのソースをアクセントとして添えました。</p>
+              </div>
+              <!-- ジェラート -->
+              <div class="menu-item">
+                <div class="menu-item-header">
+                  <span class="menu-item-name">本日の季節のジェラート盛り合わせ</span>
+                  <span class="menu-item-price">¥600</span>
+                </div>
+                <p class="menu-item-desc">旬のフルーツやイタリアンピスタチオを使用した、すっきりとした口溶けの手作りジェラート。</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         コース詳細セクション（ゴールド枠の美しいレイアウト）
+         ========================================== -->
+    <section class="menu-courses">
+      <div class="container" style="padding: 60px 24px;">
+        <div class="section-title">
+          <h2>Course Details</h2>
+          <span>コースの詳細構成</span>
+        </div>
+
+        <div class="course-detailed-grid">
+          
+          <!-- ランチコース -->
+          <div class="course-detailed-card">
+            <span class="course-detailed-tag">Lunch</span>
+            <div class="course-detailed-title">
+              <h4>Lunch Course</h4>
+              <span>お昼のカジュアルランチ</span>
+            </div>
+            <div class="course-detailed-price">¥3,800 <span style="font-size: 0.9rem;">(税込)</span></div>
+            <ul class="course-detailed-menu">
+              <li>本日の前菜3種盛り合わせ</li>
+              <li>選べる自家製手打ちパスタ（3種より1品）</li>
+              <li>SOLE特製ミニドルチェ</li>
+              <li>カフェ（エスプレッソ / コーヒー / 紅茶）</li>
+            </ul>
+          </div>
+
+          <!-- ディナーコース -->
+          <div class="course-detailed-card" style="transform: scale(1.03); border-width: 2px;">
+            <span class="course-detailed-tag" style="background-color: var(--color-wine-red);">Popular</span>
+            <div class="course-detailed-title">
+              <h4>Dinner Course</h4>
+              <span>SOLE 堪能フルコース</span>
+            </div>
+            <div class="course-detailed-price">¥8,500 <span style="font-size: 0.9rem;">(税込)</span></div>
+            <ul class="course-detailed-menu">
+              <li>冷前菜：完熟トマトと水牛モッツァレラのカプレーゼ</li>
+              <li>温前菜：パルマ産プロシュートと季節野菜のオーブン焼き</li>
+              <li>パスタ：自家製タリアテッレ 和牛のボロネーゼ</li>
+              <li>メイン：仔牛のミラノ風カツレツ または 旬魚のアクアパッツァ</li>
+              <li>ドルチェ：クラシック・ティラミス</li>
+              <li>カフェ & 自家製フォカッチャ</li>
+            </ul>
+          </div>
+
+          <!-- 記念日コース -->
+          <div class="course-detailed-card">
+            <span class="course-detailed-tag">Special</span>
+            <div class="course-detailed-title">
+              <h4>Anniversary Course</h4>
+              <span>大切な方との特別な記念日に</span>
+            </div>
+            <div class="course-detailed-price">¥12,000 <span style="font-size: 0.9rem;">(税込)</span></div>
+            <ul class="course-detailed-menu">
+              <li>乾杯グラス・スパークリングワイン付</li>
+              <li>アミューズ：フォアグラのムース ブルスケッタ仕立て</li>
+              <li>前菜：豊洲市場直送 旬魚のカルパッチョ トリュフ風味</li>
+              <li>パスタ：オマール海老と手打ちタリオリーニ トマトソース</li>
+              <li>メイン：厳選黒毛和牛のタリアータ 熟成バルサミコ</li>
+              <li>ドルチェ：パティシエ特製 アニバーサリー・プレート</li>
+              <li>（※お好きなメッセージを添えられます）</li>
+              <li>カフェ & 自家製フォカッチャ</li>
+            </ul>
+          </div>
+
+        </div>
+
+        <div style="text-align: center; margin-top: 60px;">
+          <p style="font-size: 0.9rem; color: var(--color-dark-brown); margin-bottom: 20px;">
+            ※ディナータイムは、お一人様につきコペルト（席料・パン代）として¥500を頂戴しております。<br>
+            ※仕入れ状況により、メニュー内容が一部変更となる場合がございます。
+          </p>
+          <a href="reserve.html" class="btn-gold">このメニューで予約する</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================
+       フッター（全ページ共通）
+       ========================================== -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-section">
+        <h3>Trattoria SOLE</h3>
+        <p>東京・代々木上原で創業15年。<br>太陽のように明るく温かい、親しみやすい大衆食堂スタイルのイタリアンレストランです。</p>
+      </div>
+      <div class="footer-section">
+        <h3>Access & Hours</h3>
+        <p>東京都渋谷区代々木上原1-23-45<br>小田急線・東京メトロ千代田線 「代々木上原駅」南口 徒歩3分</p>
+        <p><strong>ランチ:</strong> 11:30 - 14:00 (L.O. 13:30)<br><strong>ディナー:</strong> 17:30 - 22:00 (L.O. 21:00)</p>
+        <p><strong>定休日:</strong> 月曜日（祝日の場合は翌火曜日）</p>
+      </div>
+      <div class="footer-section">
+        <h3>Connect</h3>
+        <p>最新の営業状況や限定ワインの情報はSNSでも随時発信しております。ぜひフォローをお願いします。</p>
+        <div class="footer-sns">
+          <a href="#" target="_blank" aria-label="Instagram">IG</a>
+          <a href="#" target="_blank" aria-label="Facebook">FB</a>
+          <a href="#" target="_blank" aria-label="Twitter">TW</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Trattoria SOLE. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- 共通JavaScriptファイルの読み込み -->
+  <script src="main.js"></script>
+</body>
+</html>
